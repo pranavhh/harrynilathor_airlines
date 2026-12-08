@@ -2,22 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#102b46">
-  <meta name="description" content="Skyward Airlines — a passenger booking and airline operations demo.">
-  <title>Skyward Airlines | Fly a little further</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b32">
+  <meta name="description" content="Skyward Airlines — thoughtful journeys, remarkable destinations, and a little more wonder at every altitude.">
+  <title>{{TITLE}}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="mobile.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
-  <script src="app.js" defer></script>
-  <script src="enhancements.js" defer></script>
-  <script src="mobile.js" defer></script>
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div id="app"></div>
-  <noscript>This airline demo needs JavaScript enabled.</noscript>
+  <div class="announcement"><span>✦</span> A little more wonder, wherever you're headed. <a href="/">Explore Skyward</a></div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Skyward Airlines home"><span class="brand-mark">S</span><span class="brand-name">skyward<small>A I R L I N E S</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation">{{NAV}}</nav>
+    <div class="header-account"><span class="account-dot"></span>{{ACCOUNT}}</div>
+  </header>
+  {{NOTICE}}
+  {{CONTENT}}
+  <footer class="site-footer"><div class="footer-main"><a class="brand brand-footer" href="/"><span class="brand-mark">S</span><span class="brand-name">skyward<small>A I R L I N E S</small></span></a><p>Thoughtful journeys. Remarkable destinations.<br>A little more wonder at every altitude.</p><div class="footer-links"><a href="/">Book a flight</a><a href="/trips">My trips</a><a href="/manage">Manage booking</a></div></div><div class="footer-bottom"><span>© 2026 Skyward Airlines · An independent booking experience demo</span><span>Schedules and fares are illustrative. No real tickets or payments.</span></div></footer>
 </body>
 </html>

@@ -1,20 +1,27 @@
 # Skyward Airlines
 
-A responsive airline booking and operations prototype built with plain HTML, CSS, and JavaScript. It demonstrates separate passenger and employee sign-in, a passenger booking/check-in journey with traveler details, QR boarding passes, and an employee flight and gate-operations portal.
+A responsive, server-rendered airline booking demo with a Python entry point. The visual direction takes inspiration from the calm, premium feel of international airline sites, while using original Skyward branding and layouts.
 
 ## Run locally
 
-Open `index.html` in a modern browser. No build step or installation is required. The demo uses browser `localStorage` for bookings, flights, and passenger accounts, and `sessionStorage` for the current sign-in session. For camera scanning, serve the folder from `localhost` or HTTPS (browsers require a secure context for camera access).
+Requires Python 3.9 or later. No third-party packages or build step are needed.
 
-## Demo sign-in
+```bash
+python3 main.py
+```
 
-- **Passenger:** `passenger@skyward.demo` / `flyskyward`
-- **Employee:** `employee@skyward.demo` / `crew2026`
+Open <http://127.0.0.1:8000>. Set `HOST` or `PORT` to change the bind address or port:
 
-Passengers can search flights, enter traveler legal name, email, phone, date of birth and travel-document details, select a seat preference and baggage, then confirm a booking. Check-in verifies the passenger's date of birth and booking document, collects emergency-contact details, and generates a QR boarding-pass preview. Employees can update flight statuses, add flights, review the passenger manifest, and use **Boarding scanner** to scan a QR pass with a supported browser camera or manually enter its booking reference. Boarding is recorded only for a valid checked-in booking when the flight is set to **Boarding**, and repeat scans are rejected.
+```bash
+PORT=8080 python3 main.py
+```
 
-## Important limitations
+## What works
 
-This is a front-end demonstration, not a production airline reservation, identity-verification, payment, or airport boarding system. Authentication and passenger account data are client-side only; demo credentials and browser storage are not secure. Do not enter real passenger data or passwords. The QR code is a demo reference, not a cryptographically signed travel credential. Camera scanning uses the browser's Barcode Detection API where supported; browser compatibility varies. QR display uses QRCode.js from cdnjs, so the QR image requires internet access; the manual reference lookup remains available without it. There is no backend, real payment processing, ticket issuance, live flight/airport data, seat-inventory locking, regulatory integration, or real barcode/QR validation. A production system needs a secure server, database, authorization and audit controls, payment provider, privacy/security review, and integrations appropriate to the airline and jurisdictions involved.
+- Search sample direct flights by airport and travel date.
+- Create a passenger booking and get a unique booking reference.
+- View trips, look up a booking by reference and email, check in, and cancel a demo booking.
+- Keep bookings between restarts using SQLite (`skyward.db`, configurable with `SKYWARD_DB`).
+- Responsive desktop and mobile layouts; server-side form validation and HTML escaping.
 
-The sample flight dates and operational data are illustrative. Destination photography and web fonts load from external providers when internet access is available.
+Airport codes and fares are illustrative. This is a portfolio/demo application, not an actual carrier: there is no live airline inventory, real ticket issuance, identity verification, customer authentication, or payment processing. Do not enter sensitive personal or payment information. For a public deployment, configure a strong random `SKYWARD_SECRET`, use HTTPS, add proper customer authentication and CSRF protections, and connect only to authorized inventory and payment services.
