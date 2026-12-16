@@ -1,25 +1,105 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071b32">
-  <meta name="description" content="Skyward Airlines — thoughtful journeys, remarkable destinations, and a little more wonder at every altitude.">
-  <title>{{TITLE}}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071b32">
+    <meta name="description" content="Skytrax Airlines. Discover exceptional journeys and destinations around the world.">
+    <title>{{TITLE}}</title>
+    <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="announcement"><span>✦</span> A little more wonder, wherever you're headed. <a href="/">Explore Skyward</a></div>
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="Skyward Airlines home"><span class="brand-mark">S</span><span class="brand-name">skyward<small>A I R L I N E S</small></span></a>
-    <nav class="main-nav" aria-label="Main navigation">{{NAV}}</nav>
-    <div class="header-account"><span class="account-dot"></span>{{ACCOUNT}}</div>
-  </header>
-  {{NOTICE}}
-  {{CONTENT}}
-  <footer class="site-footer"><div class="footer-main"><a class="brand brand-footer" href="/"><span class="brand-mark">S</span><span class="brand-name">skyward<small>A I R L I N E S</small></span></a><p>Thoughtful journeys. Remarkable destinations.<br>A little more wonder at every altitude.</p><div class="footer-links"><a href="/">Book a flight</a><a href="/trips">My trips</a><a href="/manage">Manage booking</a></div></div><div class="footer-bottom"><span>© 2026 Skyward Airlines · An independent booking experience demo</span><span>Schedules and fares are illustrative. No real tickets or payments.</span></div></footer>
+
+    <div class="announcement-bar">
+        <div class="announcement-inner">
+            <span class="announcement-symbol">✦</span>
+            <span>Discover a world of exceptional journeys with Skytrax.</span>
+            <a href="/">Discover more →</a>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/" aria-label="Skytrax Airlines homepage">
+                <span class="brand-symbol">S</span>
+                <span class="brand-text">
+                    SKYTRAX
+                    <small>THE ART OF FLYING</small>
+                </span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                {{NAV}}
+            </nav>
+
+            <div class="header-right">
+                <div class="account-area">
+                    {{ACCOUNT}}
+                </div>
+            </div>
+        </div>
+    </header>
+
+    {{NOTICE}}
+
+    <main id="main-content">
+        {{CONTENT}}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-main">
+
+            <div class="footer-brand-column">
+                <a class="brand footer-brand" href="/">
+                    <span class="brand-symbol">S</span>
+                    <span class="brand-text">
+                        SKYTRAX
+                        <small>THE ART OF FLYING</small>
+                    </span>
+                </a>
+
+                <p>
+                    Every journey tells a story.
+                    Let yours begin with Skytrax.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Travel</h3>
+                <a href="/">Book a flight</a>
+                <a href="/trips">My journeys</a>
+                <a href="/manage">Manage booking</a>
+                <a href="/checkin">Online check-in</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Discover</h3>
+                <a href="/destinations">Destinations</a>
+                <a href="/flight-status">Flight status</a>
+                <a href="/fleet">Our fleet</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Information</h3>
+                <a href="/terms">Booking terms</a>
+                <a href="/contact">Contact us</a>
+                <a href="/help">Help centre</a>
+            </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+            <span>© 2026 Skytrax Airlines. All rights reserved.</span>
+            <span>Crafting journeys beyond expectations.</span>
+        </div>
+
+        <div class="footer-disclaimer">
+            Skytrax is an independent airline demonstration project.
+            Flight schedules, fares and availability are illustrative.
+            No real tickets or payments are issued.
+        </div>
+    </footer>
+
 </body>
 </html>
