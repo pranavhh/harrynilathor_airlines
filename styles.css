@@ -1,2 +1,596 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--ink:#17283b;--navy:#081d34;--navy2:#102e4c;--gold:#bd9a5c;--gold-light:#e4d2a9;--muted:#758291;--paper:#f7f6f2;--white:#fff;--line:#e7e5df;--green:#517a68;--shadow:0 16px 42px #091c3010}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.announcement{height:34px;background:var(--navy);color:#e9e3d6;display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;letter-spacing:.04em}.announcement>span{color:var(--gold-light)}.announcement a{text-decoration:underline;text-underline-offset:3px;margin-left:7px}.site-header{height:82px;padding:0 max(calc((100vw - 1200px)/2),5.5vw);display:flex;align-items:center;border-bottom:1px solid #eeece7;background:#fff;position:relative;z-index:2}.brand{display:flex;align-items:center;gap:10px;min-width:215px}.brand-mark{width:37px;height:37px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:23px;font-style:italic}.brand-name{font-family:Manrope,sans-serif;font-size:21px;font-weight:700;letter-spacing:-.07em;color:var(--navy);line-height:1}.brand-name small{display:block;font:600 8px 'DM Sans',sans-serif;letter-spacing:.23em;color:var(--gold);margin-top:5px}.main-nav{display:flex;align-items:center;justify-content:center;gap:35px;flex:1}.main-nav a{font-size:12px;font-weight:600;color:#455260;transition:color .2s}.main-nav a:hover,.footer-links a:hover{color:var(--gold)}.header-account{display:flex;align-items:center;gap:9px;min-width:215px;justify-content:flex-end;color:#66717d;font-size:11px}.account-dot{width:7px;height:7px;border-radius:50%;background:var(--green)}.notice{max-width:1200px;margin:17px auto -5px;padding:12px 16px;background:#edf5ef;border-left:3px solid var(--green);font-size:13px;color:#365b48}.hero{height:510px;position:relative;overflow:hidden;background:var(--navy);color:#fff}.hero-image{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,23,42,.86) 0%,rgba(9,28,47,.65) 38%,rgba(9,28,47,.12) 100%),linear-gradient(0deg,rgba(7,22,38,.22),transparent 40%),url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2200&q=85') center 53%/cover;transform:scale(1.01)}.hero-copy{position:relative;z-index:1;margin-left:max(calc((100vw - 1200px)/2),8vw);padding-top:104px;max-width:600px}.eyebrow{display:block;color:var(--gold);font-size:10px;letter-spacing:.19em;font-weight:700}.hero-eyebrow{color:#e7d2a6}.hero h1,.checkout-heading h1,.results-page>h1,.results-title h1{font:500 clamp(41px,5vw,66px)/1.08 Manrope, sans-serif;letter-spacing:-.055em;margin:19px 0 15px}.hero h1 em,.checkout-heading h1 em,.results-page h1 em,.results-title h1 em{font-family:Georgia,serif;font-weight:400;color:#e3c991}.hero-copy>p{max-width:430px;color:#e2e4e6;line-height:1.75;font-size:14px}.hero-link{display:inline-flex;align-items:center;gap:18px;margin-top:24px;padding-bottom:8px;border-bottom:1px solid #d5bd8a;font-size:12px;font-weight:600}.hero-link span{color:#e3c991}.hero-caption{position:absolute;bottom:24px;left:max(calc((100vw - 1200px)/2),8vw);right:max(calc((100vw - 1200px)/2),8vw);display:flex;justify-content:space-between;color:#ffffffbb;font-size:9px;letter-spacing:.17em}.booking-wrap{position:relative;z-index:1;max-width:1200px;margin:-1px auto 0;padding:37px 0 39px}.booking-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:19px}.booking-heading h2,.section-heading h2{font:600 25px Manrope,sans-serif;letter-spacing:-.04em;margin:8px 0 0}.step-label{color:#98a0a6;font-size:9px;letter-spacing:.14em}.step-label i{font-style:normal;color:var(--gold);padding:0 8px}.search-panel{display:grid;grid-template-columns:1fr 30px 1fr 1fr auto;align-items:center;gap:11px;padding:17px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}.field{display:flex;flex-direction:column;gap:8px;min-width:0;padding:0 12px}.field label,.passenger-form>label,.manage-form label{font-size:9px;letter-spacing:.15em;font-weight:700;color:#78838d;text-transform:uppercase}.field select,.field input{width:100%;border:0;background:transparent;color:var(--ink);font-size:14px;font-weight:600;outline:none;padding:0;min-height:23px}.field input{color:#334253}.swap{height:32px;width:32px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--gold);cursor:pointer;font-size:17px}.button{border:0;min-height:47px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:18px;font-size:11px;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:background .18s,transform .18s}.button:hover{transform:translateY(-1px)}.button-gold{background:var(--gold);color:#fff}.button-gold:hover{background:#a98445}.button-outline{background:transparent;color:#fff;border:1px solid #ffffff73}.button-outline:hover{background:#ffffff12}.search-button{white-space:nowrap;min-width:175px}.search-button span,.button span{font-size:16px}.benefits{background:var(--paper);padding:26px max(calc((100vw - 1200px)/2),5.5vw);display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.benefits>div{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:13px;align-items:center}.benefit-icon{grid-row:span 2;width:32px;height:32px;border:1px solid #d7c7a6;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:15px}.benefits b{font:600 12px Manrope,sans-serif}.benefits>div>span:last-child{font-size:10px;color:var(--muted);margin-top:4px}.destinations{max-width:1200px;padding:76px 0 78px;margin:auto}.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:23px}.under-link{font-size:11px;color:#4f5d69;border-bottom:1px solid var(--gold);padding-bottom:7px}.under-link span{color:var(--gold);margin-left:9px}.destination-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}.destination{border:1px solid var(--line);background:#fff}.destination-photo{height:210px;position:relative;background-size:cover;background-position:center}.photo-nrt{background-image:url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80')}.photo-syd{background-image:url('https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=80')}.photo-lhr{background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80')}.destination-tag{position:absolute;top:14px;left:15px;background:#fff;color:#5f6b74;padding:7px 10px;font-size:8px;letter-spacing:.12em;font-weight:700}.destination-copy{padding:16px 17px 18px;display:flex;justify-content:space-between;align-items:end}.destination-copy h3{margin:5px 0 0;font:600 20px Manrope,sans-serif}.destination-copy .eyebrow{font-size:8px}.destination-copy>a{font-size:10px;color:#68747f;white-space:nowrap}.destination-copy>a span{color:var(--gold);margin-left:8px}.journey-note{background:var(--navy);padding:43px max(calc((100vw - 1200px)/2),5.5vw);color:#fff;display:flex;align-items:center;gap:26px}.note-mark{width:52px;height:52px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:italic 32px Georgia;color:var(--gold)}.journey-note .eyebrow{color:#cdb47f}.journey-note h2{font:500 24px/1.35 Manrope;margin:8px 0 0;letter-spacing:-.04em}.journey-note .button{margin-left:auto}.site-footer{background:#06172a;color:#fff;padding:39px max(calc((100vw - 1200px)/2),5.5vw) 17px}.footer-main{display:flex;align-items:center;gap:30px;padding-bottom:30px}.brand-footer{min-width:190px}.brand-footer .brand-name{color:white}.footer-main>p{color:#aeb8c0;font-size:11px;line-height:1.7;border-left:1px solid #304052;padding-left:28px}.footer-links{display:flex;gap:24px;margin-left:auto;font-size:10px;color:#d4d7da}.footer-bottom{border-top:1px solid #243548;padding-top:15px;display:flex;justify-content:space-between;gap:15px;color:#82909b;font-size:9px}.results-page,.checkout-page{max-width:1200px;margin:auto;padding:62px 0 95px;min-height:520px}.back-link{display:inline-block;color:#69747e;font-size:11px;margin-bottom:35px}.back-link:hover{color:var(--gold)}.results-title{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:24px}.results-title h1{font-size:42px;margin:10px 0 7px}.results-title h1 em{color:var(--gold)}.results-title p,.results-page>p,.checkout-heading>p{margin:0;color:#77818b;font-size:13px}.route-badge{background:var(--paper);padding:16px 20px;font:600 14px Manrope}.route-badge span{color:var(--gold);padding:0 9px}.results-layout{display:grid;grid-template-columns:1fr 275px;gap:25px}.flight-list{display:grid;gap:13px}.flight-result,.fare-aside,.passenger-form,.booking-summary,.trip-card{border:1px solid var(--line);background:#fff}.flight-result{padding:18px 22px}.result-top,.result-bottom{display:flex;justify-content:space-between;align-items:center}.flight-number{font-size:9px;letter-spacing:.12em;color:#687681;font-weight:700}.availability{font-size:10px;color:var(--green)}.flight-route{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;margin:24px 0 19px}.flight-route>div:not(.route-line){display:flex;flex-direction:column;gap:4px}.flight-route time{font:600 22px Manrope}.flight-route b{font-size:12px}.flight-route span{font-size:10px;color:#77818b}.arrival{text-align:right}.route-line{text-align:center;padding:0 13px}.route-line>span,.route-line small{display:block;font-size:9px;color:#86919a}.route-line i{display:block;border-top:1px solid #d8d6cf;position:relative;margin:9px 0}.route-line i:after{content:'✈';position:absolute;left:50%;top:-10px;background:#fff;padding:0 7px;color:var(--gold);font-size:13px}.route-line small{letter-spacing:.12em}.result-bottom{border-top:1px solid #f0eee9;padding-top:15px}.result-bottom>div{display:flex;flex-direction:column;gap:4px}.result-bottom>div span,.result-bottom>div small{font-size:9px;color:#77818b}.result-bottom>div strong{font:600 18px Manrope;color:var(--navy)}.result-bottom .button{min-height:40px}.fare-aside{padding:20px;height:max-content;background:var(--paper)}.fare-aside h3{font:600 17px Manrope;margin:10px 0 14px}.fare-aside ul{list-style:none;padding:0;margin:0}.fare-aside li{font-size:10px;padding:9px 0;border-bottom:1px solid #e8e5de;color:#495968}.fare-aside li:first-letter{color:var(--green)}.fare-aside p{font-size:9px;line-height:1.6;color:#818991;margin:17px 0 0}.button-disabled{background:#e5e5e5;color:#888;cursor:not-allowed}.checkout-heading{margin-bottom:26px}.checkout-heading h1{color:var(--navy);font-size:43px;margin:12px 0}.checkout-heading h1 em,.results-page>h1 em{color:var(--gold)}.checkout-grid{display:grid;grid-template-columns:1.3fr .8fr;gap:23px;align-items:start}.passenger-form{padding:26px}.passenger-form h2{font:600 19px Manrope;margin:0 0 5px}.form-hint{margin:0 0 23px;color:#89929a;font-size:11px}.passenger-form>label{display:block;margin:16px 0 8px}.passenger-form>input,.manage-form input{width:100%;height:46px;border:1px solid #e2e1dc;padding:0 13px;font-size:12px;outline:none}.passenger-form>input:focus,.manage-form input:focus{border-color:var(--gold)}.check-row{display:flex!important;align-items:flex-start;gap:9px;margin:20px 0!important;text-transform:none!important;letter-spacing:0!important;font-size:11px!important;line-height:1.6;color:#596672!important;font-weight:400!important}.check-row input{accent-color:var(--gold);margin-top:2px}.check-row a{text-decoration:underline;text-underline-offset:2px}.button-full{width:100%}.secure-note{text-align:center;color:#8b949c;font-size:9px}.booking-summary{padding:23px;background:var(--paper)}.booking-summary h3{font:600 17px Manrope;margin:13px 0 22px}.booking-summary h3 span{color:var(--gold);padding:0 5px}.summary-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e7e4dc;font-size:10px}.summary-line span{color:#7a858d}.summary-line b{text-align:right;font-size:10px}.summary-total{display:flex;justify-content:space-between;align-items:center;padding-top:18px;font-size:10px}.summary-total b{font:600 17px Manrope}.booking-summary>p{font-size:9px;color:#89919a}.manage-form{max-width:460px;margin:28px 0;padding:25px;border:1px solid var(--line);display:grid;gap:10px}.manage-form label{margin-top:5px}.manage-form .button{margin-top:8px}.trip-list{display:grid;gap:14px;margin:27px 0}.trip-card{padding:20px 22px}.trip-card-top{display:flex;justify-content:space-between;align-items:center}.trip-status{font-size:10px;color:var(--green);background:#eff5f0;padding:7px 10px}.trip-route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:23px 0;border-bottom:1px solid var(--line)}.trip-route>div{display:flex;flex-direction:column;gap:5px}.trip-route>div:last-child{text-align:right}.trip-route b{font:600 22px Manrope}.trip-route span{font-size:10px;color:#7a858d}.trip-arrow{color:#c7ae7a!important;font-size:10px!important;letter-spacing:-.08em}.trip-details{display:flex;align-items:center;gap:23px;padding:15px 0;font-size:10px;color:#68747e}.trip-details b{margin-left:auto;color:var(--navy);font:600 14px Manrope}.trip-actions{display:flex;align-items:center;gap:18px}.trip-actions .button{min-height:37px}.text-button{border:0;background:transparent;color:#73808a;font-size:10px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.empty-state{text-align:center;padding:55px 20px;background:var(--paper);margin:28px 0}.empty-state>span{font-size:32px;color:var(--gold)}.empty-state h2{font:600 22px Manrope}.empty-state p{color:#7b858e;font-size:12px;margin-bottom:23px}.airport-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:700px}.airport-list li{display:flex;gap:12px;padding:13px;border:1px solid var(--line);font-size:11px}.airport-list li b{color:var(--gold)}.airport-list li span{color:#68747e}.results-page>h1{color:var(--navy);font-size:46px}.results-page>h1 em{color:var(--gold)}.results-page>p{line-height:1.7}.results-page>.under-link{display:inline-block;margin-top:22px}@media(max-width:1280px){.booking-wrap,.destinations,.results-page,.checkout-page{margin-left:5.5vw;margin-right:5.5vw}.notice{margin-left:5.5vw;margin-right:5.5vw}.hero-copy{margin-left:8vw}.hero-caption{left:8vw;right:8vw}}@media(max-width:850px){.site-header{padding:0 5vw;height:72px}.brand,.header-account{min-width:0}.main-nav{gap:17px}.header-account{font-size:0}.header-account .account-dot{width:9px;height:9px}.hero{height:465px}.booking-wrap,.destinations,.results-page,.checkout-page{margin-left:5vw;margin-right:5vw}.search-panel{grid-template-columns:1fr 30px 1fr;gap:12px}.field:nth-of-type(3){grid-column:1/3}.search-button{grid-column:3;grid-row:2}.benefits{padding:23px 5vw;gap:15px}.destination-photo{height:170px}.destination-copy{display:block}.destination-copy>a{display:block;margin-top:10px}.results-layout{grid-template-columns:1fr}.fare-aside{display:none}.footer-main>p{display:none}.footer-links{gap:14px}.results-title h1{font-size:36px}}@media(max-width:580px){.announcement{font-size:9px;height:32px}.site-header{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 5vw}.brand{min-width:0}.brand-mark{width:33px;height:33px}.brand-name{font-size:19px}.main-nav{order:3;flex:0 0 100%;justify-content:space-between;padding-top:13px;margin-top:10px;border-top:1px solid #f0eee9;gap:8px}.main-nav a{font-size:10px}.header-account{margin-left:auto}.hero{height:440px}.hero-image{background-position:58% center}.hero-copy{margin:0;padding:82px 7vw 0}.hero h1{font-size:44px}.hero-copy>p{font-size:12px;max-width:340px}.hero-caption{left:7vw;right:7vw;font-size:8px}.booking-wrap{padding:30px 0}.booking-heading{display:block}.booking-heading h2{font-size:21px}.step-label{display:block;margin-top:12px;font-size:8px}.search-panel{grid-template-columns:1fr 30px 1fr;padding:12px;gap:11px}.field{padding:0 4px}.field select,.field input{font-size:11px}.field:nth-of-type(3){grid-column:1/4}.search-button{grid-column:1/4;grid-row:auto;width:100%}.benefits{grid-template-columns:1fr;gap:19px;padding:23px 7vw}.destinations{padding:51px 0}.section-heading{align-items:flex-start;gap:15px}.section-heading h2{font-size:21px}.section-heading>.under-link{font-size:9px;white-space:nowrap;margin-top:18px}.destination-grid{grid-template-columns:1fr;gap:13px}.destination-photo{height:210px}.destination-copy{display:flex}.journey-note{padding:30px 6vw;gap:14px;flex-wrap:wrap}.note-mark{width:40px;height:40px;font-size:24px}.journey-note h2{font-size:18px}.journey-note .button{margin:7px 0 0 54px}.footer-main{flex-wrap:wrap;gap:12px}.footer-main>p{display:block;border:0;padding:0;width:100%;margin:7px 0}.footer-links{margin:4px 0 0;width:100%;flex-wrap:wrap}.footer-bottom{flex-direction:column;line-height:1.6}.results-page,.checkout-page{padding:38px 0 65px;min-height:450px}.results-title{align-items:flex-start;gap:10px}.results-title h1{font-size:30px}.route-badge{font-size:11px;padding:12px}.flight-result{padding:15px}.flight-route time{font-size:18px}.flight-route{grid-template-columns:.8fr 1fr .8fr}.route-line{padding:0 3px}.result-bottom .button{padding:0 13px;font-size:9px}.checkout-heading h1,.results-page>h1{font-size:35px}.checkout-grid{grid-template-columns:1fr}.booking-summary{order:-1}.passenger-form{padding:19px}.trip-card{padding:15px}.trip-route{grid-template-columns:1fr auto 1fr}.trip-arrow{font-size:0!important}.trip-arrow:after{content:'✈';font-size:14px}.trip-details{flex-wrap:wrap;gap:8px}.trip-details b{width:100%;margin-left:0}.trip-actions{justify-content:space-between}.trip-card-top{gap:10px}.flight-number{font-size:8px}.airport-list{grid-template-columns:1fr 1fr}.notice{margin:12px 5vw 0}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --navy: #071b33;
+    --navy-light: #102c4b;
+    --gold: #c5a46d;
+    --gold-light: #e2c99d;
+    --cream: #f8f6f1;
+    --white: #ffffff;
+    --ink: #18283a;
+    --muted: #718096;
+    --border: #e5e8ec;
+    --success: #267b57;
+    --danger: #b84b4b;
+    --shadow: 0 14px 40px rgba(7, 27, 51, .09);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button, .button {
+    cursor: pointer;
+}
+
+.announcement-bar {
+    background: var(--navy);
+    color: #e8dcc6;
+    text-align: center;
+    padding: 9px 16px;
+    font-size: 12px;
+    letter-spacing: .7px;
+}
+
+.site-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
+}
+
+.header-inner {
+    max-width: 1240px;
+    margin: auto;
+    padding: 18px 28px;
+    min-height: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.brand-symbol {
+    width: 43px;
+    height: 43px;
+    background: var(--navy);
+    color: var(--gold-light);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+}
+
+.brand-text {
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 27px;
+    flex-wrap: wrap;
+}
+
+.site-header nav a,
+.header-account a {
+    font-size: 13px;
+    font-weight: 600;
+    color: #435267;
+    transition: color .2s;
+}
+
+.site-header nav a:hover,
+.header-account a:hover {
+    color: var(--gold);
+}
+
+.header-account {
+    flex-shrink: 0;
+}
+
+.notice {
+    max-width: 1180px;
+    margin: 22px auto 0;
+    padding: 14px 20px;
+    border-radius: 8px;
+    background: #edf4f0;
+    border: 1px solid #d6e7dc;
+    color: #276345;
+}
+
+main {
+    min-height: 60vh;
+}
+
+main > * {
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h1, h2, h3, h4 {
+    color: var(--navy);
+    line-height: 1.2;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+}
+
+h1 {
+    font-size: clamp(34px, 5vw, 55px);
+    font-weight: 600;
+    letter-spacing: -.8px;
+}
+
+h2 {
+    font-size: clamp(26px, 3vw, 36px);
+}
+
+p {
+    color: #647184;
+}
+
+.hero {
+    max-width: none;
+    min-height: 510px;
+    padding: 90px max(7%, calc((100% - 1180px) / 2));
+    background:
+        linear-gradient(90deg, rgba(4, 20, 39, .91), rgba(4, 20, 39, .56)),
+        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2000&q=85') center 52% / cover;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero h1 {
+    color: white;
+    max-width: 680px;
+    margin: 0 0 18px;
+}
+
+.hero p {
+    color: #e0e5ec;
+    font-size: 17px;
+    max-width: 560px;
+}
+
+.hero .eyebrow,
+.eyebrow {
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.booking-wrap,
+.search-panel,
+.booking-panel,
+.form-panel,
+.account-panel {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.booking-wrap {
+    position: relative;
+    margin: -55px auto 55px;
+    max-width: 1120px;
+}
+
+.booking-wrap h2,
+.search-panel h2 {
+    margin-top: 0;
+}
+
+form {
+    width: 100%;
+}
+
+.fields,
+.form-grid,
+.search-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+label {
+    color: #435267;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid #dce1e7;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(197, 164, 109, .13);
+}
+
+.button,
+button,
+input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 23px;
+    border: 1px solid var(--navy);
+    border-radius: 5px;
+    background: var(--navy);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background .2s, transform .2s, border-color .2s;
+}
+
+.button:hover,
+button:hover,
+input[type="submit"]:hover {
+    background: var(--navy-light);
+    transform: translateY(-1px);
+}
+
+.button-gold {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy);
+}
+
+.button-gold:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+}
+
+.button-outline {
+    background: transparent;
+    color: var(--navy);
+    border-color: #cbd2da;
+}
+
+.button-outline:hover {
+    background: var(--navy);
+    color: white;
+}
+
+form button,
+form input[type="submit"] {
+    margin-top: 20px;
+}
+
+.results-page,
+.trips-page,
+.manage-page,
+.page-content {
+    padding: 55px 28px 80px;
+}
+
+.results-page h1,
+.trips-page h1,
+.manage-page h1,
+.page-content h1 {
+    margin-top: 0;
+}
+
+.flight-result,
+.result-card,
+.trip-card,
+.booking-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
+    margin: 18px 0;
+    box-shadow: 0 5px 20px rgba(7, 27, 51, .04);
+}
+
+.flight-result {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr auto;
+    align-items: center;
+    gap: 25px;
+}
+
+.flight-result h3,
+.result-card h3 {
+    margin-top: 0;
+}
+
+.flight-number {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.flight-time {
+    color: var(--navy);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.flight-price {
+    color: var(--navy);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: #edf4f0;
+    color: var(--success);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-cancelled {
+    background: #fbeeee;
+    color: var(--danger);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: white;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: #f4f5f7;
+    color: var(--navy);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+}
+
+td {
+    color: #536174;
+    font-size: 13px;
+}
+
+.site-footer {
+    margin-top: 70px;
+    background: var(--navy);
+    color: white;
+}
+
+.footer-main {
+    max-width: 1240px;
+    margin: auto;
+    padding: 65px 28px 45px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 55px;
+}
+
+.footer-brand-column .brand-text {
+    color: white;
+}
+
+.footer-brand-column p {
+    color: #aebdce;
+    max-width: 300px;
+    font-size: 13px;
+}
+
+.footer-column h3 {
+    color: var(--gold-light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.footer-column a {
+    display: block;
+    color: #c4cfdb;
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+.footer-column a:hover {
+    color: var(--gold-light);
+}
+
+.footer-divider {
+    border: 0;
+    border-top: 1px solid rgba(255,255,255,.13);
+    margin: 0;
+}
+
+.footer-bottom {
+    max-width: 1240px;
+    margin: auto;
+    padding: 22px 28px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #aebdce;
+    font-size: 12px;
+}
+
+.footer-disclaimer {
+    max-width: 1240px;
+    margin: auto;
+    padding: 0 28px 25px;
+    color: #8fa0b3;
+    font-size: 11px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 25px 0;
+}
+
+@media (max-width: 850px) {
+    .header-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .site-header nav {
+        order: 3;
+        width: 100%;
+        gap: 16px;
+    }
+
+    .flight-result {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        font-size: 14px;
+    }
+
+    .header-inner {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .brand-text {
+        font-size: 21px;
+    }
+
+    .site-header nav {
+        gap: 10px 17px;
+    }
+
+    .site-header nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 400px;
+        padding: 65px 24px;
+    }
+
+    .booking-wrap,
+    .search-panel,
+    .booking-panel,
+    .form-panel,
+    .account-panel {
+        margin-left: 15px;
+        margin-right: 15px;
+        padding: 22px;
+    }
+
+    .fields,
+    .form-grid,
+    .search-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .flight-result {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .results-page,
+    .trips-page,
+    .manage-page,
+    .page-content {
+        padding: 38px 18px 55px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 45px 23px 30px;
+    }
+
+    .footer-bottom {
+        padding: 20px 23px;
+    }
+
+    .footer-disclaimer {
+        padding: 0 23px 25px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
