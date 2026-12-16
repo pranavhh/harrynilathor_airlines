@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Skyward Airlines — a dependency-free, server-rendered airline booking demo.
+"""Skytrax — a dependency-free, server-rendered airline booking demo.
 
 Run with: python3 main.py
 The app stores demo bookings in SQLite. It is not a real airline reservation system.
@@ -20,8 +20,8 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlparse
 
 ROOT = Path(__file__).resolve().parent
-DB_PATH = Path(os.environ.get("SKYWARD_DB", ROOT / "skyward.db"))
-SECRET = os.environ.get("SKYWARD_SECRET", "local-demo-only-change-this-secret")
+DB_PATH = Path(os.environ.get("SKYTRAX_DB", ROOT / "skyward.db"))
+SECRET = os.environ.get("SKYTRAX_SECRET", "local-demo-only-change-this-secret")
 HOST = os.environ.get("HOST", "127.0.0.1")
 PORT = int(os.environ.get("PORT", "8000"))
 
@@ -35,16 +35,16 @@ ROUTES = [
     ("SIN", "NRT", "SQ 638", "23:55", "6h 45m", 548),
     ("SIN", "SYD", "SQ 231", "00:45", "7h 50m", 628),
     ("SIN", "BKK", "SQ 706", "07:10", "2h 25m", 218),
-    ("SIN", "DPS", "SQ  ad", "10:15", "2h 45m", 198),
-    ("SIN", "HKG", "SQ   k", "08:20", "3h 55m", 328),
-    ("SIN", "SFO", "SQ  32", "09:25", "15h 00m", 1288),
+    ("SIN", "DPS", "SQ 944", "10:15", "2h 45m", 198),
+    ("SIN", "HKG", "SQ 876", "08:20", "3h 55m", 328),
+    ("SIN", "SFO", "SQ 32", "09:25", "15h 00m", 1288),
     ("LHR", "SIN", "SQ 317", "11:25", "13h 10m", 1098),
     ("NRT", "SIN", "SQ 637", "11:10", "7h 10m", 558),
     ("SYD", "SIN", "SQ 222", "16:00", "8h 25m", 638),
     ("BKK", "SIN", "SQ 711", "18:30", "2h 25m", 228),
     ("DPS", "SIN", "SQ 947", "21:45", "2h 40m", 208),
     ("HKG", "SIN", "SQ 895", "18:50", "4h 00m", 338),
-    ("SFO", "SIN", "SQ  31", "10:15", "17h 25m", 1298),
+    ("SFO", "SIN", "SQ 31", "10:15", "17h 25m", 1298),
 ]
 
 
@@ -113,10 +113,10 @@ def find_flight(flight_code: str, origin: str, destination: str, travel_date: st
 
 def shell(title: str, content: str, email: str = "", message: str = "") -> bytes:
     template = (ROOT / "index.html").read_text(encoding="utf-8")
-    nav = '<a href="/">Book</a><a href="/trips">My trips</a><a href="/manage">Manage booking</a>'
+    nav = '<a href="/">Book flights</a><a href="/trips">My trips</a><a href="/manage">Manage booking</a><a href="/terms">Our terms</a>'
     account = f'<span class="account">{esc(email)}</span>' if email else '<span class="account">Your next journey starts here</span>'
     notice = f'<div class="notice" role="status">{esc(message)}</div>' if message else ""
-    page = (template.replace("{{TITLE}}", esc(title + " | Skyward Airlines"))
+    page = (template.replace("{{TITLE}}", esc(title + " | Skytrax"))
             .replace("{{NAV}}", nav).replace("{{ACCOUNT}}", account)
             .replace("{{NOTICE}}", notice).replace("{{CONTENT}}", content))
     return page.encode("utf-8")
@@ -142,7 +142,7 @@ def home_page(email: str, message: str = "") -> bytes:
     today = date.today()
     quick = [("NRT", "Tokyo", "from SGD 548"), ("SYD", "Sydney", "from SGD 628"), ("LHR", "London", "from SGD 1,088")]
     cards = "".join(f'''<article class="destination"><div class="destination-photo photo-{code.lower()}"><span class="destination-tag">CURATED FOR YOU</span></div><div class="destination-copy"><div><span class="eyebrow">{code} · {esc(city)}</span><h3>{esc(city)}</h3></div><a href="/search?{urlencode({'from':'SIN','to':code,'date':today.isoformat()})}" aria-label="Explore {esc(city)}">{price} <span>→</span></a></div></article>''' for code, city, price in quick)
-    content = f'''<section class="hero"><div class="hero-image"></div><div class="hero-copy"><span class="eyebrow hero-eyebrow">THE WORLD, BEAUTIFULLY CONNECTED</span><h1>Make the journey<br><em>part of the story.</em></h1><p>Thoughtful service, considered comfort, and a little more wonder at every altitude.</p><a class="hero-link" href="#book">Discover your next journey <span>↓</span></a></div><div class="hero-caption"><span>01 / 03</span><span>THE SKYWARD EXPERIENCE</span></div></section>
+    content = f'''<section class="hero"><div class="hero-image"></div><div class="hero-copy"><span class="eyebrow hero-eyebrow">THE WORLD, BEAUTIFULLY CONNECTED</span><h1>Make the journey<br><em>part of the story.</em></h1><p>Thoughtful service, considered comfort, and a little more wonder at every altitude.</p><a class="hero-link" href="#book">Discover your next journey <span>↓</span></a></div><div class="hero-caption"><span>01 / 03</span><span>THE SKYTRAX EXPERIENCE</span></div></section>
     <section class="booking-wrap" id="book"><div class="booking-heading"><div><span class="eyebrow">PLAN YOUR JOURNEY</span><h2>Where would you like to go?</h2></div><span class="step-label">FLIGHTS <i>—</i> YOUR DETAILS <i>—</i> CONFIRMATION</span></div>{search_form()}</section>
     <section class="benefits"><div><span class="benefit-icon">✳</span><b>Thoughtful comfort</b><span>Small details, considered for you.</span></div><div><span class="benefit-icon">◉</span><b>More ways to explore</b><span>Connect to destinations you love.</span></div><div><span class="benefit-icon">✧</span><b>Here when you need us</b><span>Support at every step of your journey.</span></div></section>
     <section class="destinations"><div class="section-heading"><div><span class="eyebrow">A WORLD OF POSSIBILITIES</span><h2>Somewhere wonderful.</h2></div><a class="under-link" href="#book">Explore all destinations <span>→</span></a></div><div class="destination-grid">{cards}</div></section>
@@ -170,7 +170,7 @@ def results_page(email: str, origin: str, destination: str, travel_date: str, me
             code, dep, duration, price = route[2], route[3], route[4], route[5]
             booked = conn.execute("SELECT COUNT(*) FROM bookings WHERE flight=? AND travel_date=?", (code, travel_date)).fetchone()[0]
             remaining = max(0, 24 - booked)
-            cards.append(f'''<article class="flight-result"><div class="result-top"><span class="flight-number">SKYWARD · {esc(code)}</span><span class="availability">{'Limited seats' if remaining < 6 and remaining else f'{remaining} seats available' if remaining else 'Sold out'}</span></div><div class="flight-route"><div><time>{esc(dep)}</time><b>{origin}</b><span>{esc(AIRPORTS[origin])}</span></div><div class="route-line"><span>{esc(duration)}</span><i></i><small>NONSTOP</small></div><div class="arrival"><time>{esc((datetime.strptime(dep, '%H:%M') + timedelta(hours=int(duration.split('h')[0]), minutes=int(duration.split('h')[1].split('m')[0].strip()) if 'h' in duration and 'm' in duration else 0)).strftime('%H:%M'))}</time><b>{destination}</b><span>{esc(AIRPORTS[destination])}</span></div></div><div class="result-bottom"><div><span>ECONOMY · ONE WAY</span><strong>{money(price)}</strong><small>per passenger · taxes included</small></div>{f'''<form action="/book" method="get"><input type="hidden" name="flight" value="{esc(code)}"><input type="hidden" name="from" value="{origin}"><input type="hidden" name="to" value="{destination}"><input type="hidden" name="date" value="{esc(travel_date)}"><button class="button button-gold" type="submit">Select flight <span>→</span></button></form>''' if remaining else '<button class="button button-disabled" disabled>Sold out</button>'}</div></article>''')
+            cards.append(f'''<article class="flight-result"><div class="result-top"><span class="flight-number">SKYTRAX · {esc(code)}</span><span class="availability">{'Limited seats' if remaining < 6 and remaining else f'{remaining} seats available' if remaining else 'Sold out'}</span></div><div class="flight-route"><div><time>{esc(dep)}</time><b>{origin}</b><span>{esc(AIRPORTS[origin])}</span></div><div class="route-line"><span>{esc(duration)}</span><i></i><small>NONSTOP</small></div><div class="arrival"><time>{esc((datetime.strptime(dep, '%H:%M') + timedelta(hours=int(duration.split('h')[0]), minutes=int(duration.split('h')[1].split('m')[0].strip()) if 'h' in duration and 'm' in duration else 0)).strftime('%H:%M'))}</time><b>{destination}</b><span>{esc(AIRPORTS[destination])}</span></div></div><div class="result-bottom"><div><span>ECONOMY · ONE WAY</span><strong>{money(price)}</strong><small>per passenger · taxes included</small></div>{f'''<form action="/book" method="get"><input type="hidden" name="flight" value="{esc(code)}"><input type="hidden" name="from" value="{origin}"><input type="hidden" name="to" value="{destination}"><input type="hidden" name="date" value="{esc(travel_date)}"><button class="button button-gold" type="submit">Select flight <span>→</span></button></form>''' if remaining else '<button class="button button-disabled" disabled>Sold out</button>'}</div></article>''')
     content = f'''<main class="results-page"><a class="back-link" href="/">← Change search</a><div class="results-title"><div><span class="eyebrow">YOUR JOURNEY STARTS HERE</span><h1>{esc(AIRPORTS[origin])} <em>to</em> {esc(AIRPORTS[destination])}</h1><p>{day.strftime('%A, %d %B %Y')} · {len(cards)} nonstop flight{'s' if len(cards) != 1 else ''}</p></div><div class="route-badge">{origin} <span>✈</span> {destination}</div></div><div class="results-layout"><section class="flight-list">{''.join(cards)}</section><aside class="fare-aside"><span class="eyebrow">YOUR FARE INCLUDES</span><h3>A little more, built in.</h3><ul><li>✓ Checked baggage</li><li>✓ Complimentary meals</li><li>✓ Earn rewards on every flight</li><li>✓ 24-hour cancellation window</li></ul><p>All fares shown in Singapore dollars. Demo availability and fares are illustrative.</p></aside></div></main>'''
     return shell("Choose your flight", content, email, message)
 
@@ -205,12 +205,12 @@ def trips_page(email: str, message: str = "") -> bytes:
 
 
 def manage_page(email: str, message: str = "") -> bytes:
-    content = f'''<main class="results-page manage-page"><span class="eyebrow">MANAGE YOUR BOOKING</span><h1>It's all in the <em>details.</em></h1><p>Look up your trip with the booking reference and email address used to book.</p><form class="manage-form" action="/manage" method="get"><label for="reference">Booking reference</label><input id="reference" name="reference" placeholder="e.g. SW-AB12CD" required><label for="lookup-email">Email address</label><input id="lookup-email" name="email" type="email" value="{esc(email)}" required><button class="button button-gold" type="submit">Find booking →</button></form></main>'''
+    content = f'''<main class="results-page manage-page"><span class="eyebrow">MANAGE YOUR BOOKING</span><h1>It's all in the <em>details.</em></h1><p>Look up your trip with the booking reference and email address used to book.</p><form class="manage-form" action="/manage" method="get"><label for="reference">Booking reference</label><input id="reference" name="reference" placeholder="e.g. ST-AB12CD" required><label for="lookup-email">Email address</label><input id="lookup-email" name="email" type="email" value="{esc(email)}" required><button class="button button-gold" type="submit">Find booking →</button></form></main>'''
     return shell("Manage booking", content, email, message)
 
 
 class AirlineHandler(BaseHTTPRequestHandler):
-    server_version = "SkywardDemo/1.0"
+    server_version = "SkytraxDemo/1.0"
 
     def send_page(self, body: bytes, status=200, cookie: str = ""):
         self.send_response(status)
@@ -218,7 +218,7 @@ class AirlineHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
-        self.send_header("Content-Security-Policy", "default-src 'self'; style-src 'self'; script-src 'self' 'unsafe-inline'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'")
+        self.send_header("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://images.unsplash.com data:; script-src 'self' 'unsafe-inline'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'")
         if cookie:
             self.send_header("Set-Cookie", cookie)
         self.end_headers()
@@ -274,7 +274,7 @@ class AirlineHandler(BaseHTTPRequestHandler):
             else:
                 self.send_page(manage_page(email, message))
         elif parsed.path == "/terms":
-            content = '<main class="results-page"><span class="eyebrow">BOOKING TERMS</span><h1>Clear skies, <em>clear terms.</em></h1><p>This demonstration does not collect payment or create a real airline reservation. Fares, schedules, availability, and booking references are illustrative only.</p><a class="under-link" href="/">Return to Skyward →</a></main>'
+            content = '<main class="results-page"><span class="eyebrow">BOOKING TERMS</span><h1>Clear skies, <em>clear terms.</em></h1><p>This demonstration does not collect payment or create a real airline reservation. Fares, schedules, availability, and booking references are illustrative only.</p><a class="under-link" href="/">Return to Skytrax →</a></main>'
             self.send_page(shell("Booking terms", content, email))
         elif parsed.path == "/favicon.ico":
             self.send_response(204); self.send_header("Content-Length", "0"); self.end_headers()
@@ -297,7 +297,7 @@ class AirlineHandler(BaseHTTPRequestHandler):
                 if booked >= 24:
                     self.redirect("/search?" + urlencode({"from": origin, "to": destination, "date": travel_date, "message": "Sorry, this flight has sold out."}))
                     return
-                reference = "SW-" + secrets.token_hex(3).upper()
+                reference = "ST-" + secrets.token_hex(3).upper()
                 conn.execute("INSERT INTO bookings(reference,flight,origin,destination,travel_date,departure,duration,passenger,email,price,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)", (reference, code, origin, destination, travel_date, route[3], route[4], passenger, email, route[5], datetime.utcnow().isoformat(timespec="seconds")))
             self.redirect("/trips?" + urlencode({"email": email, "message": "Your demo booking is confirmed. No payment was taken."}), session_cookie(email))
         elif path == "/checkin":
@@ -323,9 +323,9 @@ class AirlineHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     init_db()
-    print(f"Skyward Airlines demo running at http://{HOST}:{PORT}")
+    print(f"Skytrax demo running at http://{HOST}:{PORT}")
     print("Demo bookings are stored locally in SQLite; no payment is collected.")
     try:
         ThreadingHTTPServer((HOST, PORT), AirlineHandler).serve_forever()
     except KeyboardInterrupt:
-        print("\nSkyward server stopped.")
+        print("\nSkytrax server stopped.")
